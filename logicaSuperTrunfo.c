@@ -25,59 +25,29 @@ void calcular_atributos(Carta *c) {
     c->super_poder = c->populacao + c->area + c->pib + c->pontos_turisticos + c->pib_per_capita + (1 / c->densidade);
 }
 
-// Função:  Responsável por exibir o menu e realizar a comparação
-void exibir_menu(Carta c1, Carta c2) {
-    int escolha;
-    printf("\n=== MENU DE COMPARAÇÃO ===\n\n");
+// Método:  Responsável por exibir o menu
+void mostrar_menu() {
+    printf("\nEscolha o atributo para comparação:\n");
     printf("1 - População\n");
     printf("2 - Área\n");
     printf("3 - PIB\n");
-    printf("4 - Pontos turísticos\n");
-    printf("5 - Densidade Populacional (menor vence)\n");
+    printf("4 - Pontos Turísticos\n");
+    printf("5 - Densidade Populacional\n");
     printf("6 - PIB per Capita\n");
-    printf("Escolha um atributo: ");
-    scanf("%d", &escolha);
+    printf("7 - Super Poder\n");
+}
 
-    printf("\n===== RESULTADO =====\n");
-    switch (escolha) {
-        case 1:
-            printf("População: %lu x %lu\n", c1.populacao, c2.populacao);
-            if (c1.populacao > c2.populacao) printf("Venceu: %s\n", c1.nome);
-            else if (c2.populacao > c1.populacao) printf("Venceu: %s\n", c2.nome);
-            else printf("Empate!\n");
-            break;
-        case 2:
-            printf("Área: %.2f x %.2f\n", c1.area, c2.area);
-            if (c1.area > c2.area) printf("Venceu: %s\n", c1.nome);
-            else if (c2.area > c1.area) printf("Venceu: %s\n", c2.nome);
-            else printf("Empate!\n");
-            break;
-        case 3:
-            printf("PIB: %.2f x %.2f\n", c1.pib, c2.pib);
-            if (c1.pib > c2.pib) printf("Venceu: %s\n", c1.nome);
-            else if (c2.pib > c1.pib) printf("Venceu: %s\n", c2.nome);
-            else printf("Empate!\n");
-            break;
-        case 4:
-            printf("Pontos Turísticos: %d x %d\n", c1.pontos_turisticos, c2.pontos_turisticos);
-            if (c1.pontos_turisticos > c2.pontos_turisticos) printf("Venceu: %s\n", c1.nome);
-            else if (c2.pontos_turisticos > c1.pontos_turisticos) printf("Venceu: %s\n", c2.nome);
-            else printf("Empate!\n");
-            break;
-        case 5:
-            printf("Densidade Populacional: %.2f x %.2f\n", c1.densidade, c2.densidade);
-            if (c1.densidade < c2.densidade) printf("Venceu: %s\n", c1.nome);
-            else if (c2.densidade < c1.densidade) printf("Venceu: %s\n", c2.nome);
-            else printf("Empate!\n");
-            break;
-        case 6:
-            printf("PIB per Capita: %.2f x %.2f\n", c1.pib_per_capita, c2.pib_per_capita);
-            if (c1.pib_per_capita > c2.pib_per_capita) printf("Venceu: %s\n", c1.nome);
-            else if (c2.pib_per_capita > c1.pib_per_capita) printf("Venceu: %s\n", c2.nome);
-            else printf("Empate!\n");
-            break;
-        default:
-            printf("Opção inválida!\n");
+// Função: Responsável por ler o valor
+float pegar_valor(Carta c, int opcao) {
+    switch (opcao) {
+        case 1: return c.populacao;
+        case 2: return c.area;
+        case 3: return c.pib;
+        case 4: return c.pontos_turisticos;
+        case 5: return c.densidade;
+        case 6: return c.pib_per_capita;
+        case 7: return c.super_poder;
+        default: return 0;
     }
 }
 
@@ -106,8 +76,48 @@ int main() {
         calcular_atributos(&cartas[i]);
     }
 
-    // Chama a função do menu
-    exibir_menu(cartas[0], cartas[1]);
+    // Exibição das cartas
+    for (int i = 0; i < 2; i++) {
+        printf("\n=== CARTA %d ===\n", i + 1);
+        printf("%s (%s) - %s\n", cartas[i].nome, cartas[i].estado, cartas[i].codigo);
+        printf("População: %lu\n", cartas[i].populacao);
+        printf("Área: %.2f\n", cartas[i].area);
+        printf("PIB: %.2f\n", cartas[i].pib);
+        printf("Pontos turísticos: %d\n", cartas[i].pontos_turisticos);
+        printf("Densidade: %.2f\n", cartas[i].densidade);
+        printf("PIB per Capita: %.2f\n", cartas[i].pib_per_capita);
+        printf("Super Poder: %.2f\n", cartas[i].super_poder);
+    }
+
+    // Comparação avançada
+    int atributo1, atributo2;
+    mostrar_menu();
+    printf("Escolha o primeiro atributo: ");
+    scanf("%d", &atributo1);
+    mostrar_menu();
+    printf("Escolha o segundo atributo: ");
+    scanf("%d", &atributo2);
+
+    float valor1_c1 = pegar_valor(cartas[0], atributo1);
+    float valor1_c2 = pegar_valor(cartas[1], atributo1);
+    float valor2_c1 = pegar_valor(cartas[0], atributo2);
+    float valor2_c2 = pegar_valor(cartas[1], atributo2);
+
+    printf("\n===== RESULTADO =====\n");
+    printf("Carta 1 (%s) - Atributo %d: %.2f | Atributo %d: %.2f\n", 
+           cartas[0].nome, atributo1, valor1_c1, atributo2, valor2_c1);
+    printf("Carta 2 (%s) - Atributo %d: %.2f | Atributo %d: %.2f\n", 
+           cartas[1].nome, atributo1, valor1_c2, atributo2, valor2_c2);
+
+    // Decisão usando operador ternário e lógica aninhada
+    int resultado = (valor1_c1 > valor1_c2) ? 1 :
+                    (valor1_c1 < valor1_c2) ? 2 :
+                    (valor2_c1 > valor2_c2) ? 1 :
+                    (valor2_c1 < valor2_c2) ? 2 : 0;
+
+    (resultado == 1) ? printf("Resultado: Carta 1 (%s) venceu!\n", cartas[0].nome) :
+    (resultado == 2) ? printf("Resultado: Carta 2 (%s) venceu!\n", cartas[1].nome) :
+                       printf("Resultado: Empate!\n");
 
     return 0;
 }
