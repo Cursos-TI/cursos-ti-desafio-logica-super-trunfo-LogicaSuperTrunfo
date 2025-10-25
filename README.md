@@ -1,6 +1,74 @@
 # ⚠️ Importante!!!
 Você pode escolher qualquer um dos desafios para desenvolver. Sinta-se à vontade para começar pelo desafio que mais lhe interessa.
+ 
+# Super Trunfo - Desafio Nível Mestre
 
+## Como compilar e executar
+
+No terminal bash (Windows), execute:
+
+```bash
+gcc -o logicaSuperTrunfo.exe logicaSuperTrunfo.c
+./logicaSuperTrunfo.exe
+```
+
+## Como jogar
+
+1. Escolha duas cartas diferentes (países) pelo número.
+2. Escolha dois atributos diferentes para comparar (População, Área, PIB ou Densidade Demográfica).
+	 - O menu do segundo atributo não mostra o atributo já escolhido.
+3. O sistema compara cada atributo individualmente (maior vence, exceto densidade: menor vence).
+4. Soma os valores dos dois atributos de cada carta e exibe o vencedor pela maior soma.
+5. Em caso de empate na soma, exibe "Empate!".
+
+## Exemplo de execução
+
+```
+=== Super Trunfo: Comparação Avançada (2 atributos) ===
+
+Cartas disponíveis:
+1) Brasil
+2) China
+3) Estados Unidos
+4) Índia
+
+Escolha a primeira carta (1-4): 1
+Escolha a segunda carta (1-4), diferente da 1: 2
+
+Escolha o PRIMEIRO atributo para comparar:
+1) População (milhões)
+2) Área (km2)
+3) PIB (US$ bilhões)
+4) Densidade Demográfica (hab/km2) - menor vence
+Opção: 1
+
+Escolha o SEGUNDO atributo para comparar (diferente do 1):
+2) Área (km2)
+3) PIB (US$ bilhões)
+4) Densidade Demográfica (hab/km2) - menor vence
+Opção: 4
+
+=== Resultado da Comparação ===
+Cartas: Brasil  X  China
+
+Atributo 1: População (milhões)
+	Brasil: 213.30
+	China: 1441.00
+	-> Resultado: China vence por maior População (milhões)
+
+Atributo 2: Densidade Demográfica (hab/km2)
+	Brasil: 25.00
+	China: 149.00
+	-> Resultado: Brasil vence por menor densidade
+
+Soma dos atributos:
+	Brasil: 238.30
+	China: 1590.00
+
+Vencedor pela soma: China
+
+(Comparações individuais: China vence por maior População (milhões) | Brasil vence por menor densidade)
+```
 # Desafio Super Trunfo - Países - Comparação das Cartas
 
 Bem-vindo ao desafio "Super Trunfo - Países"! Neste projeto, você desenvolverá um sistema para comparar cartas baseadas em atributos de cidades. O desafio é dividido em três níveis: Novato, Aventureiro e Mestre. Cada nível adiciona novas funcionalidades e complexidades, permitindo um aprendizado progressivo.
